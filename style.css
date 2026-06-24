@@ -1,0 +1,638 @@
+:root {
+    --couleur-principale: #2563eb;   /* bleu principal */
+    --couleur-secondaire: #1e40af;   /* bleu foncé */
+    --couleur-accent: #3b82f6;       /* bleu clair */
+    --bg-page: #f8fafc;              /* fond de la page */
+    --bg-section: #ffffff;           /* fond des sections */
+    --texte-principal: #1e293b;      /* couleur du texte */
+    --texte-secondaire: #64748b;     /* texte gris */
+    --bordure: #e2e8f0;              /* couleur des bordures */
+}
+
+/* Variables pour le mode sombre (appliqué par JavaScript) */
+body.dark {
+    --bg-page: #0f172a;
+    --bg-section: #1e293b;
+    --texte-principal: #f1f5f9;
+    --texte-secondaire: #94a3b8;
+    --bordure: #334155;
+}
+
+/* Reset : supprime les marges et paddings par défaut */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* les bordures sont incluses dans la taille */
+}
+
+/* Style général de la page */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-page);
+    color: var(--texte-principal);
+    transition: background-color 0.3s, color 0.3s; /* transition douce mode sombre */
+}
+
+/* Supprime les puces des listes */
+ul {
+    list-style: none;
+}
+
+/* Supprime le soulignement des liens */
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Conteneur centré utilisé dans toutes les sections */
+.container {
+    max-width: 900px;       /* largeur maximale */
+    margin: 0 auto;         /* centré horizontalement */
+    padding: 0 20px;        /* espace sur les côtés */
+}
+
+
+/* ================================================
+   PARTIE 2 : BOUTONS FLOTTANTS
+   (mode sombre et retour en haut)
+================================================ */
+
+/* Style commun aux deux boutons */
+#theme-toggle,
+#back-to-top {
+    position: fixed;         /* reste en place pendant le scroll */
+    border: none;
+    border-radius: 50%;      /* forme ronde */
+    width: 45px;
+    height: 45px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    background-color: var(--couleur-principale);
+    color: white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s, transform 0.2s;
+    z-index: 999;
+}
+
+/* Bouton mode sombre : en haut à droite */
+#theme-toggle {
+    top: 20px;
+    right: 20px;
+}
+
+/* Bouton retour en haut : en bas à droite */
+#back-to-top {
+    bottom: 30px;
+    right: 20px;
+    display: none; /* caché par défaut, affiché par JavaScript */
+}
+
+/* Effet au survol */
+#theme-toggle:hover,
+#back-to-top:hover {
+    background-color: var(--couleur-secondaire);
+    transform: scale(1.1);
+}
+
+
+/* ================================================
+   PARTIE 3 : NAVIGATION
+================================================ */
+
+#navbar {
+    position: sticky;        /* reste collé en haut lors du scroll */
+    top: 0;
+    background-color: var(--couleur-principale);
+    padding: 15px 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Flexbox pour aligner logo + menu sur la même ligne */
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Logo SMN à gauche */
+.nav-logo {
+    color: white;
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* Liste des liens de navigation */
+#nav-menu {
+    display: flex;
+    gap: 20px; /* espace entre les liens */
+}
+
+/* Style de chaque lien */
+#nav-menu a {
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 400;
+    transition: color 0.2s;
+}
+
+/* Effet au survol des liens */
+#nav-menu a:hover {
+    color: #bfdbfe; /* bleu clair au survol */
+}
+
+/* Bouton hamburger : caché sur grand écran */
+#hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* Les 3 barres du hamburger */
+#hamburger span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: white;
+    border-radius: 3px;
+    transition: all 0.3s;
+}
+
+
+/* ================================================
+   PARTIE 4 : EN-TÊTE (HEADER)
+================================================ */
+
+#hero {
+    background-color: var(--couleur-principale);
+    color: white;
+    padding: 60px 20px;
+}
+
+/* Flexbox pour aligner photo + infos côte à côte */
+.header-content {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Photo de profil ronde */
+.photo-profil img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;          /* forme circulaire */
+    object-fit: cover;           /* image bien cadrée */
+    border: 4px solid white;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Nom principal */
+.header-info h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+/* Titre professionnel */
+.titre-professionnel {
+    font-size: 1.1rem;
+    font-weight: 300;
+    margin-bottom: 15px;
+    opacity: 0.9;
+}
+
+/* Coordonnées : affichées en colonne */
+.coordonnees {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-style: normal; /* supprime l'italique de <address> */
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+
+/* ================================================
+   PARTIE 5 : TITRE DES SECTIONS
+================================================ */
+
+/* Toutes les sections ont le même espacement */
+section {
+    padding: 50px 0;
+    background-color: var(--bg-section);
+}
+
+/* Alternance de couleur entre sections */
+section:nth-child(even) {
+    background-color: var(--bg-page);
+}
+
+/* Style du titre de chaque section */
+.section-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--couleur-principale);
+    margin-bottom: 30px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid var(--couleur-accent); /* ligne sous le titre */
+}
+
+
+/* ================================================
+   PARTIE 6 : TIMELINE (Formation & Expériences)
+================================================ */
+
+.timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Chaque élément de la timeline : date + contenu côte à côte */
+.timeline-item {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+/* La date à gauche */
+.timeline-date {
+    min-width: 130px;
+    font-weight: 600;
+    color: var(--couleur-principale);
+    font-size: 0.9rem;
+    padding-top: 3px;
+}
+
+/* Le contenu à droite */
+.timeline-content {
+    background-color: var(--bg-section);
+    border-left: 3px solid var(--couleur-accent);
+    padding: 15px;
+    border-radius: 6px;
+    flex: 1;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.timeline-content h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.timeline-content p {
+    font-size: 0.9rem;
+    color: var(--texte-secondaire);
+}
+
+
+/* ================================================
+   PARTIE 7 : COMPÉTENCES (barres de progression)
+================================================ */
+
+/* Grille pour afficher les groupes de compétences */
+.competences-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.competence-groupe h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: var(--couleur-secondaire);
+}
+
+/* Liste des compétences */
+.skills-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Chaque compétence : nom + barre */
+.skills-list li {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Nom de la compétence */
+.skill-nom {
+    min-width: 180px;
+    font-size: 0.9rem;
+}
+
+/* Conteneur gris de la barre */
+.barre-container {
+    flex: 1;
+    height: 10px;
+    background-color: var(--bordure);
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+/* La barre colorée (largeur animée par JavaScript) */
+.barre {
+    height: 100%;
+    width: 0;  /* commence à 0, JavaScript la remplit */
+    background-color: var(--couleur-principale);
+    border-radius: 5px;
+    transition: width 1s ease; /* animation douce */
+}
+
+
+/* ================================================
+   PARTIE 8 : PROJETS
+================================================ */
+
+/* Grille de 3 cartes */
+.projets-grid {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap; /* retour à la ligne si pas assez de place */
+}
+
+/* Carte de projet */
+.projet-card {
+    flex: 1;
+    min-width: 250px;
+    background-color: var(--bg-section);
+    border: 1px solid var(--bordure);
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* Effet au survol de la carte */
+.projet-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+}
+
+.projet-card h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--couleur-principale);
+}
+
+.projet-card p {
+    font-size: 0.85rem;
+    color: var(--texte-secondaire);
+    margin-bottom: 12px;
+}
+
+/* Tags (Python, Flask, etc.) */
+.projet-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.projet-tags li {
+    background-color: var(--couleur-accent);
+    color: white;
+    font-size: 0.75rem;
+    padding: 3px 10px;
+    border-radius: 20px;
+}
+
+
+/* ================================================
+   PARTIE 9 : LANGUES
+================================================ */
+
+.langues-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.langues-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    background-color: var(--bg-section);
+    border: 1px solid var(--bordure);
+    border-radius: 6px;
+}
+
+.langue-nom {
+    font-weight: 600;
+}
+
+.langue-niveau {
+    font-size: 0.85rem;
+    color: var(--texte-secondaire);
+}
+
+
+/* ================================================
+   PARTIE 10 : CENTRES D'INTÉRÊT
+================================================ */
+
+.interets-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.interets-list li {
+    background-color: var(--couleur-principale);
+    color: white;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+}
+
+
+/* ================================================
+   PARTIE 11 : FORMULAIRE DE CONTACT
+================================================ */
+
+.formulaire-contact {
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Chaque groupe label + input */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.form-group label {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* Style des champs input et textarea */
+.form-group input,
+.form-group textarea {
+    padding: 10px 14px;
+    border: 1px solid var(--bordure);
+    border-radius: 6px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9rem;
+    background-color: var(--bg-section);
+    color: var(--texte-principal);
+    transition: border-color 0.2s;
+}
+
+/* Bordure bleue quand on clique sur le champ */
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--couleur-principale);
+}
+
+/* Message d'erreur en rouge */
+.erreur {
+    color: #ef4444;
+    font-size: 0.8rem;
+}
+
+/* Bouton envoyer */
+#btn-envoyer {
+    width: fit-content;
+    padding: 12px 30px;
+    background-color: var(--couleur-principale);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+#btn-envoyer:hover {
+    background-color: var(--couleur-secondaire);
+    transform: scale(1.03);
+}
+
+/* Message de succès en vert */
+#succes-message {
+    color: #16a34a;
+    font-weight: 600;
+}
+
+
+/* ================================================
+   PARTIE 12 : PIED DE PAGE (FOOTER)
+================================================ */
+
+#footer {
+    background-color: var(--couleur-principale);
+    color: white;
+    padding: 30px 0;
+    text-align: center;
+}
+
+#footer .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+#footer p {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+/* Liens réseaux sociaux */
+.reseaux-sociaux {
+    display: flex;
+    gap: 20px;
+}
+
+.reseaux-sociaux a {
+    color: white;
+    font-size: 0.9rem;
+    transition: opacity 0.2s;
+}
+
+.reseaux-sociaux a:hover {
+    opacity: 0.7;
+}
+
+
+/* ================================================
+   PARTIE 13 : RESPONSIVE (adaptation mobile)
+   Pour les écrans de moins de 768px
+================================================ */
+
+@media (max-width: 768px) {
+
+    /* Navigation : afficher le hamburger, cacher le menu */
+    #hamburger {
+        display: flex;
+    }
+
+    /* Menu caché par défaut sur mobile */
+    #nav-menu {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        background-color: var(--couleur-principale);
+        padding: 20px;
+        gap: 15px;
+    }
+
+    /* Menu visible quand JavaScript ajoute la classe "open" */
+    #nav-menu.open {
+        display: flex;
+    }
+
+    /* Header : photo et infos en colonne */
+    .header-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .coordonnees {
+        align-items: center;
+    }
+
+    /* Timeline : date au-dessus du contenu */
+    .timeline-item {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    /* Nom de compétence plus court */
+    .skill-nom {
+        min-width: 120px;
+        font-size: 0.8rem;
+    }
+
+    /* Projets : une seule colonne */
+    .projets-grid {
+        flex-direction: column;
+    }
+
+    /* Titre plus petit */
+    .header-info h1 {
+        font-size: 1.5rem;
+    }
+}
